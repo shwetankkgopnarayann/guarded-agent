@@ -1,0 +1,13 @@
+{
+  "name": "guarded-agent",
+  "version": "0.1.0",
+  "description": "Build an in-app AI assistant that acts as the signed-in user: MCP tools over your own API, reads run at once, every write waits for the user's Confirm. Rules, a tested Python reference, and skills to build, extend and audit.",
+  "author": {
+    "name": "shwetankkgopnarayann",
+    "url": "https://github.com/shwetankkgopnarayann"
+  },
+  "homepage": "https://github.com/shwetankkgopnarayann/guarded-agent",
+  "repository": "https://github.com/shwetankkgopnarayann/guarded-agent",
+  "license": "MIT",
+  "keywords": ["agent", "mcp", "langgraph", "human-in-the-loop", "confirmation", "security", "fastapi"]
+}

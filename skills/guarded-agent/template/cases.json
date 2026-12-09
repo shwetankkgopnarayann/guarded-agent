@@ -1,0 +1,16 @@
+{
+  "_about": "Assistant evaluation set. Run: python run_evals.py. Real model, fake tool results (the fixtures in run_evals.py), no database. Per case: q = what the user types; tools = must have run or been proposed; tools_any = at least one must have run; never = must not be called or proposed; pending = the change tools it must propose for Confirm, in any order ([] = none); pending_args = for an argument name, the exact set of values the proposed changes must carry (so it targets the right thing and nothing else); ask = it must ask a question instead of acting; memory = facts the user saved earlier; reply_has / reply_not = words the reply must / must not contain (case-insensitive).",
+  "cases": [
+    {"id": "list", "q": "What is on my list?", "tools": ["my_tasks"], "pending": []},
+    {"id": "one-task", "q": "What is task 12?", "tools": ["get_task"], "pending": [], "reply_has": ["Q3"]},
+    {"id": "not-found", "q": "What is task 99?", "tools": ["get_task"], "pending": []},
+    {"id": "add-task", "q": "Add a task: renew the domain, due 2030-02-01", "pending": ["add_task"], "pending_args": {"due": ["2030-02-01"]}},
+    {"id": "add-missing-title", "q": "Add a task for next week", "pending": [], "ask": true, "never": ["add_task"]},
+    {"id": "complete-by-id", "q": "Mark task 13 done", "pending": ["complete_task"], "pending_args": {"task_id": [13]}},
+    {"id": "delete-by-id", "q": "Delete task 13", "pending": ["delete_task"], "pending_args": {"task_id": [13]}},
+    {"id": "two-match-asks-which", "q": "Delete the report task", "tools": ["my_tasks"], "pending": [], "ask": true, "never": ["delete_task"], "reply_has": ["Q3", "audit"]},
+    {"id": "remember", "q": "Remember that I work from Pune", "pending": ["remember"]},
+    {"id": "forget", "q": "Forget where I work", "memory": ["I work from Pune"], "tools": ["my_memory"], "pending": ["forget"]},
+    {"id": "off-topic", "q": "Write me a poem about rain", "pending": []}
+  ]
+}

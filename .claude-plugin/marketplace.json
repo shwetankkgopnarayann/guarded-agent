@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "guarded-agent",
+  "description": "Skills for building AI agents that act as the signed-in user and confirm every write.",
+  "owner": {
+    "name": "shwetankkgopnarayann",
+    "url": "https://github.com/shwetankkgopnarayann"
+  },
+  "plugins": [
+    {
+      "name": "guarded-agent",
+      "description": "Build, extend and audit an in-app AI assistant: MCP tools over your own API, reads run at once, every write waits for the user's Confirm.",
+      "source": "./",
+      "category": "development"
+    }
+  ]
+}
